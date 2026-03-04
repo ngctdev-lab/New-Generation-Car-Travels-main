@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Invoice{% endblock %}
+{% block content %}
+<div class="card shadow-sm"><div class="card-body">
+  <h3>Invoice / Trip Receipt</h3>
+  <p><strong>Booking Code:</strong> {{ booking.booking_code }}</p>
+  <p><strong>Customer:</strong> {{ customer.name if customer else booking.customer_name }} ({{ booking.phone_number }})</p>
+  <p><strong>Route:</strong> {{ booking.pickup_location }} -> {{ booking.drop_location }}</p>
+  <p><strong>Trip Type:</strong> {{ booking.trip_type }}</p>
+  <p><strong>Negotiated Price:</strong> {{ final_amount }}</p>
+  <p><strong>Paid:</strong> {{ paid_total }}</p>
+  <p><strong>Due:</strong> {{ due }}</p>
+  <hr>
+  <h5>Payment Log</h5>
+  <table class="table table-bordered"><tr><th>Amount</th><th>Type</th><th>Method</th><th>Transaction</th><th>Date</th></tr>{% for p in payments %}<tr><td>{{ p.amount }}</td><td>{{ p.payment_type }}</td><td>{{ p.payment_method }}</td><td>{{ p.transaction_id }}</td><td>{{ p.paid_at }}</td></tr>{% else %}<tr><td colspan="5">No payments</td></tr>{% endfor %}</table>
+  <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+  <a class="btn btn-outline-primary" href="/admin/invoice/{{ booking._id }}/pdf">Download PDF</a>
+</div></div>
+{% endblock %}

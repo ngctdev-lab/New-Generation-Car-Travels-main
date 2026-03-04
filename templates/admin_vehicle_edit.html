@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Edit Vehicle{% endblock %}
+{% block content %}
+<h2>Edit Vehicle</h2>
+<form method="post" class="card card-body shadow-sm">
+  <div class="row g-3">
+    <div class="col-md-3"><label class="form-label">Name</label><input name="name" value="{{ vehicle.name }}" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">Brand</label><input name="brand" value="{{ vehicle.brand }}" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label">Model</label><input name="model" value="{{ vehicle.model }}" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label">Vehicle Type</label><input name="vehicle_type" value="{{ vehicle.vehicle_type }}" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label">Fuel Type</label><input name="fuel_type" value="{{ vehicle.fuel_type }}" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label">Registration</label><input name="registration_number" value="{{ vehicle.registration_number }}" class="form-control" required></div>
+    <div class="col-md-2"><label class="form-label">Seats</label><input name="seats" type="number" value="{{ vehicle.seats }}" class="form-control"></div>
+    <div class="col-md-2"><label class="form-label">Mileage</label><input name="mileage" type="number" step="0.1" value="{{ vehicle.mileage }}" class="form-control"></div>
+    <div class="col-md-2"><label class="form-label">Transmission</label><input name="transmission" value="{{ vehicle.transmission }}" class="form-control"></div>
+    <div class="col-md-2"><label class="form-label">Self Drive</label><select name="self_drive_allowed" class="form-select"><option {% if vehicle.self_drive_allowed=='Yes' %}selected{% endif %}>Yes</option><option {% if vehicle.self_drive_allowed=='No' %}selected{% endif %}>No</option></select></div>
+    <div class="col-md-2"><label class="form-label">Driver Required</label><select name="driver_required" class="form-select"><option {% if vehicle.driver_required=='Yes' %}selected{% endif %}>Yes</option><option {% if vehicle.driver_required=='No' %}selected{% endif %}>No</option></select></div>
+    <div class="col-md-2"><label class="form-label">Status</label><select name="status" class="form-select">{% for s in statuses %}<option {% if vehicle.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="mt-3 d-flex gap-2"><button class="btn btn-success">Update Vehicle</button><a href="/admin/vehicles" class="btn btn-outline-secondary">Back</a></div>
+</form>
+{% endblock %}

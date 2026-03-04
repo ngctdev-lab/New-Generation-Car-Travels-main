@@ -1,0 +1,108 @@
+﻿{% extends "base.html" %}
+{% block title %}New Generation Car Travels{% endblock %}
+{% block content %}
+<section class="landing-hero reveal-up" style="background-image: linear-gradient(100deg, rgba(17,17,17,0.72), rgba(20,42,99,0.5)), url('{{ url_for('static', filename='images/index/bg-hero.jpg') }}');">
+  <div class="hero-copy">
+    <p class="hero-eyebrow">Reliable 24x7 Cab Service</p>
+    <h1 class="display-4 fw-bold mb-3"><span class="brand-word-red">New</span> Generation Cabs and Car Travels</h1>
+    <p class="lead mb-3">Reach your destination relaxed and safe.</p>
+    <p class="mb-4"><strong>Call Now:</strong> 0123456789 | 9876543210 | 7894561230</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Quick Booking Request</a>
+      <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg">View Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="service-split mt-4">
+  <article class="split-dark reveal-up">
+    <h2 class="mb-2">Round Trip Packages</h2>
+    <p>Travel with family to Tirupati, Araku, Hyderabad and more. Pick your schedule and get end-to-end cab planning with driver support.</p>
+  </article>
+  <article class="split-gold reveal-up">
+    <h2 class="mb-2">Drop Services</h2>
+    <p>Need one-way travel? Book affordable drop services with clean vehicles and punctual pickup for city and interstate routes.</p>
+    <a href="{{ url_for('contact') }}" class="btn btn-dark mt-2">Airport Pick and Drop</a>
+  </article>
+</section>
+
+<section class="landing-section reveal-up">
+  <h2 class="section-title">Cities We Serve</h2>
+  <p class="section-subtitle">Serving major destinations across Andhra Pradesh, Telangana, Tamil Nadu and Karnataka.</p>
+  <div class="city-grid">
+    <article class="city-card reveal-up">
+      <img src="{{ url_for('static', filename='gallery/Prakasham_Barriage,_Vijayawada.jpg') }}" alt="Vijayawada">
+      <h6>Vijayawada</h6>
+    </article>
+    <article class="city-card reveal-up">
+      <img src="{{ url_for('static', filename='gallery/Downtown_hyderabad_drone.png') }}" alt="Hyderabad">
+      <h6>Hyderabad</h6>
+    </article>
+    <article class="city-card reveal-up">
+      <img src="{{ url_for('static', filename='gallery/Tirumala_090615.jpg') }}" alt="Tirupati">
+      <h6>Tirupati</h6>
+    </article>
+    <article class="city-card reveal-up">
+      <img src="{{ url_for('static', filename='gallery/Warangal.jpg') }}" alt="Warangal">
+      <h6>Warangal</h6>
+    </article>
+    <article class="city-card reveal-up">
+      <img src="{{ url_for('static', filename='gallery/Ongole_Aerial_View.jpg') }}" alt="Ongole">
+      <h6>Ongole</h6>
+    </article>
+    <article class="city-card reveal-up">
+      <img src="{{ url_for('static', filename='gallery/srisailam-2-1024x621.jpg') }}" alt="Srisailam">
+      <h6>Srisailam</h6>
+    </article>
+  </div>
+</section>
+
+<section class="landing-section trust-section reveal-up">
+  <h2 class="section-title">Why Choose Us?</h2>
+  <div class="trust-grid">
+    <div class="trust-item reveal-up"><span>01</span><h6>Professional Drivers</h6></div>
+    <div class="trust-item reveal-up"><span>02</span><h6>Affordable Pricing</h6></div>
+    <div class="trust-item reveal-up"><span>03</span><h6>24x7 Availability</h6></div>
+    <div class="trust-item reveal-up"><span>04</span><h6>Well-Maintained Cars</h6></div>
+  </div>
+</section>
+
+<section class="landing-section testimonial-band reveal-up">
+  <h2 class="section-title">What People Say</h2>
+  <div class="testimonial-grid">
+    <article class="review-card reveal-up"><p>"Driver was on time, vehicle was clean, and support team followed up till drop."</p><small>- Family Trip, Vijayawada</small></article>
+    <article class="review-card reveal-up"><p>"Smooth outstation ride with transparent pricing and no last-minute surprises."</p><small>- Airport Transfer Customer</small></article>
+    <article class="review-card reveal-up"><p>"Fast booking confirmation and polite driver behavior. Will book again."</p><small>- Business Traveler</small></article>
+  </div>
+</section>
+
+<section class="cta-banner reveal-up">
+  <h2>Book Our Cabs Now</h2>
+  <p>Call and confirm instantly. We will handle route planning, vehicle assignment, and trip execution.</p>
+  <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Open Booking Form</a>
+</section>
+
+<div class="row g-3 mt-1">
+  <div class="col-md-4 reveal-up"><div class="card"><div class="card-body"><h5>Chauffeur Driven</h5><p>Driver assigned and tracked trips.</p></div></div></div>
+  <div class="col-md-4 reveal-up"><div class="card"><div class="card-body"><h5>Self Drive</h5><p>Self-drive flow with vehicle controls.</p></div></div></div>
+  <div class="col-md-4 reveal-up"><div class="card"><div class="card-body"><h5>Airport Transfers</h5><p>Pickup and drop workflows.</p></div></div></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    const items = document.querySelectorAll('.reveal-up');
+    if (!items.length || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach((el) => observer.observe(el));
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Driver Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Driver Dashboard - {{ driver.name if driver else '' }}</h2><a href="/driver/logout" class="btn btn-outline-danger">Logout</a></div>
+<div class="table-responsive"><table class="table table-striped bg-white"><tr><th>Booking</th><th>Pickup</th><th>Drop</th><th>Vehicle</th><th>Customer Phone</th><th>Status</th><th>Update</th></tr>
+{% for t in trips %}
+<tr>
+  <td>{{ t.booking_id }}</td><td>{{ t.booking.pickup_location if t.booking else '' }}</td><td>{{ t.booking.drop_location if t.booking else '' }}</td><td>{{ t.vehicle.name if t.vehicle else '' }}</td><td>{{ t.booking.phone_number if t.booking else '' }}</td><td>{{ t.status }}</td>
+  <td><form method="post" action="/driver/trips/{{ t._id }}/status" class="d-flex gap-2"><select name="status" class="form-select form-select-sm"><option {% if t.status=='Trip Started' %}selected{% endif %}>Trip Started</option><option {% if t.status=='Trip Completed' %}selected{% endif %}>Trip Completed</option></select><button class="btn btn-sm btn-primary">Save</button></form></td>
+</tr>
+{% else %}<tr><td colspan="7">No trips assigned for today.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

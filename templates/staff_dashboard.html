@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Staff Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Staff Dashboard</h2>
+  <a href="/staff/logout" class="btn btn-outline-danger">Logout</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Today's Bookings</small><h4>{{ metrics.today_bookings }}</h4></div></div></div>
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Active Trips</small><h4>{{ metrics.active_trips }}</h4></div></div></div>
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Completed Trips</small><h4>{{ metrics.completed_trips }}</h4></div></div></div>
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Drivers On Duty</small><h4>{{ metrics.drivers_on_duty }}</h4></div></div></div>
+</div>
+<div class="mb-3">
+  {% if 'view_bookings' in permissions %}<a class="btn btn-primary me-2" href="/admin/bookings">Bookings</a>{% endif %}
+  {% if 'view_vehicles' in permissions %}<a class="btn btn-primary me-2" href="/admin/vehicles">Fleet</a>{% endif %}
+  {% if 'view_drivers' in permissions %}<a class="btn btn-primary me-2" href="/admin/drivers">Drivers</a>{% endif %}
+  {% if 'view_trips' in permissions %}<a class="btn btn-primary me-2" href="/admin/trips">Trips</a>{% endif %}
+  {% if 'view_payments' in permissions %}<a class="btn btn-primary me-2" href="/admin/payments">Payments</a>{% endif %}
+  {% if 'view_customers' in permissions %}<a class="btn btn-primary me-2" href="/admin/customers">Customers</a>{% endif %}
+  {% if 'view_requests' in permissions %}<a class="btn btn-primary" href="/admin/requests">Requests</a>{% endif %}
+</div>
+{% endblock %}

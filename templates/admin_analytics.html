@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Business Analytics{% endblock %}
+{% block content %}
+<h2>Business Analytics</h2>
+<p>Customer Growth This Month: <strong>{{ customer_growth }}</strong></p>
+<p>VIP Customers: <strong>{{ vip_count }}</strong></p>
+<div class="mb-3">
+  <a class="btn btn-outline-primary" href="/admin/export/bookings?format=csv">Bookings CSV</a>
+  <a class="btn btn-outline-primary" href="/admin/export/bookings?format=xlsx">Bookings Excel</a>
+  <a class="btn btn-outline-primary" href="/admin/export/bookings?format=pdf">Bookings PDF</a>
+  <a class="btn btn-outline-primary" href="/admin/export/payments?format=csv">Payments CSV</a>
+  <a class="btn btn-outline-primary" href="/admin/export/payments?format=xlsx">Payments Excel</a>
+  <a class="btn btn-outline-primary" href="/admin/export/payments?format=pdf">Payments PDF</a>
+  <a class="btn btn-outline-primary" href="/admin/export/customers?format=csv">Customers CSV</a>
+  <a class="btn btn-outline-primary" href="/admin/export/customers?format=xlsx">Customers Excel</a>
+  <a class="btn btn-outline-primary" href="/admin/export/customers?format=pdf">Customers PDF</a>
+</div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>Daily Revenue</h5>{% for r in daily_revenue %}<div>{{ r._id }} : {{ r.amount }}</div>{% else %}<div>No data</div>{% endfor %}</div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>Monthly Revenue</h5>{% for r in monthly_revenue %}<div>{{ r._id }} : {{ r.amount }}</div>{% else %}<div>No data</div>{% endfor %}</div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>Most Used Vehicle</h5>{% for r in top_vehicle %}<div>{{ r._id or 'N/A' }} : {{ r.count }}</div>{% else %}<div>No data</div>{% endfor %}</div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>Most Profitable Route</h5>{% for r in profitable_route %}<div>{{ r._id.pickup }} -> {{ r._id.drop }} : {{ r.revenue }}</div>{% else %}<div>No data</div>{% endfor %}</div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>Driver Performance</h5>{% for r in driver_perf %}<div>{{ r.driver_name }} : {{ r.trips }} trips</div>{% else %}<div>No data</div>{% endfor %}</div></div></div>
+</div>
+{% endblock %}

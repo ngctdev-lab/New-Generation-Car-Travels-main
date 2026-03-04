@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Proprietor Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Proprietor Panel</h2>
+  <a href="/admin/logout" class="btn btn-outline-danger">Logout</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Today's Bookings</small><h4>{{ metrics.today_bookings }}</h4></div></div></div>
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Active Trips</small><h4>{{ metrics.active_trips }}</h4></div></div></div>
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Completed Trips</small><h4>{{ metrics.completed_trips }}</h4></div></div></div>
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Revenue Today</small><h4>{{ '%.2f'|format(metrics.rev_today) }}</h4></div></div></div>
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Revenue Month</small><h4>{{ '%.2f'|format(metrics.rev_month) }}</h4></div></div></div>
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Cars Running</small><h4>{{ metrics.cars_running }}</h4></div></div></div>
+  <div class="col-md-3"><div class="card card-metric"><div class="card-body"><small>Drivers On Duty</small><h4>{{ metrics.drivers_on_duty }}</h4></div></div></div>
+</div>
+<div class="mb-4">
+  <a class="btn btn-primary me-2" href="/admin/bookings">Bookings</a>
+  <a class="btn btn-primary me-2" href="/admin/vehicles">Fleet</a>
+  <a class="btn btn-primary me-2" href="/admin/drivers">Drivers</a>
+  <a class="btn btn-primary me-2" href="/admin/trips">Trips</a>
+  <a class="btn btn-primary me-2" href="/admin/payments">Payments</a>
+  <a class="btn btn-primary me-2" href="/admin/customers">Customers</a>
+  <a class="btn btn-primary me-2" href="/admin/requests">Requests</a>
+  <a class="btn btn-primary me-2" href="/admin/analytics">Analytics</a>
+  <a class="btn btn-dark" href="/admin/staff">Staff Users</a>
+</div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>Popular Routes</h5>{% for r in metrics.popular_routes %}<div>{{ r._id.pickup }} -> {{ r._id.drop }} ({{ r.count }})</div>{% else %}<div>No data</div>{% endfor %}</div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>Trip Heatmap (Pickup Frequency)</h5>{% for h in metrics.heatmap %}<div>{{ h._id }} ({{ h.count }})</div>{% else %}<div>No data</div>{% endfor %}</div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>VIP Customers</h5>{% for c in metrics.vip_customers %}<div>{{ c.name }} - {{ c.total_spent }}</div>{% else %}<div>No VIP customers yet</div>{% endfor %}</div></div></div>
+</div>
+{% endblock %}

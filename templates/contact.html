@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Quick Booking Request{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm"><div class="card-body">
+      <h3 class="mb-3">Quick Booking Request Form</h3>
+      <form method="post">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Name</label><input name="name" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Phone</label><input name="phone" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Email</label><input name="email" type="email" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Trip Date</label><input name="trip_date" type="date" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Pickup</label><input name="pickup" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Drop</label><input name="drop" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Vehicle Type</label><input name="vehicle_type" class="form-control" placeholder="Innova, Dzire, Traveller"></div>
+          <div class="col-md-6"><label class="form-label">Driver Required</label><select name="driver_required" class="form-select"><option>Yes</option><option>No</option></select></div>
+          <div class="col-12"><label class="form-label">Notes</label><textarea name="notes" class="form-control" rows="3"></textarea></div>
+        </div>
+        <button class="btn btn-primary mt-3">Submit Request</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-4 mt-3 mt-lg-0">
+    <div class="card shadow-sm brand-info-card"><div class="card-body">
+      <h5 class="mb-3"><span class="brand-word-red">New</span> Generation Contact</h5>
+      <p class="mb-1"><strong>Owner:</strong> New Generation Car Travels</p>
+      <p class="mb-1"><strong>Landline:</strong> 0123456789</p>
+      <p class="mb-1"><strong>Mobile:</strong> 7894561230</p>
+      <p class="mb-1"><strong>Mobile:</strong> 9876543210</p>
+      <p class="mb-1"><strong>Email:</strong><br>newgenerationcabsandcartravels@gmail.com</p>
+      <p class="mb-1"><strong>Website:</strong><br>www.newgenerationcartravels.com</p>
+      <p class="mb-0"><strong>Address:</strong><br>Vijayawada, N.T.R District, Andhra Pradesh, India</p>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

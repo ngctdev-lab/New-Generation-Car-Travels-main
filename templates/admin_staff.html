@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Staff Management{% endblock %}
+{% block content %}
+<h2 class="mb-3">Staff Management</h2>
+<form method="post" class="card card-body shadow-sm mb-4">
+  <div class="row g-3">
+    <div class="col-md-4"><label class="form-label">Name</label><input name="name" class="form-control" required></div>
+    <div class="col-md-4"><label class="form-label">Username</label><input name="username" class="form-control" required></div>
+    <div class="col-md-4"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required></div>
+    <div class="col-12">
+      <label class="form-label">Permissions</label>
+      <div class="row">
+        {% for perm in all_permissions %}
+        <div class="col-md-4 mb-1"><label><input type="checkbox" name="permissions" value="{{ perm }}"> {{ perm }}</label></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <button class="btn btn-success mt-3">Create Staff User</button>
+</form>
+<div class="table-responsive"><table class="table table-striped bg-white">
+  <tr><th>Name</th><th>Username</th><th>Active</th><th>Permissions</th><th>Password Reset</th><th>Actions</th></tr>
+  {% for s in staff_users %}
+  <tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.username }}</td>
+    <td>{{ 'Yes' if s.active else 'No' }}</td>
+    <td>
+      <form method="post" action="/admin/staff/{{ s._id }}/permissions">
+        <div class="row">
+          {% for perm in all_permissions %}
+          <div class="col-md-6">
+            <label>
+              <input type="checkbox" name="permissions" value="{{ perm }}" {% if s.permissions and perm in s.permissions %}checked{% endif %}>
+              {{ perm }}
+            </label>
+          </div>
+          {% endfor %}
+        </div>
+        <button class="btn btn-sm btn-primary mt-2">Update Permissions</button>
+      </form>
+    </td>
+    <td>
+      <form method="post" action="/admin/staff/{{ s._id }}/password" class="d-flex gap-2">
+        <input type="text" name="new_password" class="form-control form-control-sm" placeholder="New password" required>
+        <button class="btn btn-sm btn-secondary">Update</button>
+      </form>
+    </td>
+    <td class="d-flex gap-2">
+      <form method="post" action="/admin/staff/{{ s._id }}/toggle"><button class="btn btn-sm btn-warning">{{ 'Disable' if s.active else 'Enable' }}</button></form>
+      <form method="post" action="/admin/staff/{{ s._id }}/delete" onsubmit="return confirm('Delete this staff user?');"><button class="btn btn-sm btn-danger">Delete</button></form>
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="6">No staff users</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
